@@ -1,0 +1,57 @@
+
+    <html>
+    <head>
+        <title>Automated ECU Test Report</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 30px; }
+            table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+            th, td { border: 1px solid #dddddd; text-align: left; padding: 12px; }
+            th { background-color: #343a40; color: white; }
+            .passed { background-color: #d4edda; color: #155724; font-weight: bold; }
+            .failed { background-color: #f8d7da; color: #721c24; font-weight: bold; }
+        </style>
+    </head>
+    <body>
+        <h2>HỆ THỐNG KIỂM THỬ TỰ ĐỘNG ECU Ô TÔ - REPORT</h2>
+        <p>Dự án 1.3: Automated ECU Simulator & Test Script</p>
+        <table>
+            <tr>
+                <th>ID</th><th>Tên Kịch Bản Kiểm Thử</th><th>Dữ Liệu</th><th>Kết Quả ECU</th><th>Đánh Giá</th>
+            </tr>
+    
+            <tr>
+                <td>TC01</td>
+                <td>Gửi lệnh hợp lệ (Áp lục phanh an toàn < 100 )</td>
+                <td>Cmd: 0x11, Data: 50</td>
+                <td>Status: 0x0, Err: 0</td>
+                <td class="passed">PASSED</td>
+            </tr>
+        
+            <tr>
+                <td>TC02</td>
+                <td>Báo lỗi: Gửi sai mã toán tử Checksum</td>
+                <td>Cmd: 0x11, Data: 50</td>
+                <td>Status: 0xee, Err: 1</td>
+                <td class="passed">PASSED</td>
+            </tr>
+        
+            <tr>
+                <td>TC03</td>
+                <td>Báo lỗi:Gửi áp lực phanh vượt ngưỡng 100 Bar</td>
+                <td>Cmd: 0x11, Data: 150</td>
+                <td>Status: 0xee, Err: 2</td>
+                <td class="passed">PASSED</td>
+            </tr>
+        
+            <tr>
+                <td>TC04</td>
+                <td>Báo lỗi:Gửi sai mã lệnh hệ thống (Command Byte)</td>
+                <td>Cmd: 0x99, Data: 50</td>
+                <td>Status: 0xee, Err: 1</td>
+                <td class="passed">PASSED</td>
+            </tr>
+        
+        </table>
+    </body>
+    </html>
+    
